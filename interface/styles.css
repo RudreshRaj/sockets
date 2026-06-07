@@ -1,0 +1,193 @@
+      body {
+          margin: 0;
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+              Helvetica, Arial, sans-serif;
+          background-color: antiquewhite;
+      }
+
+      /* Container for both boxes */
+      .mainBox {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+          width: 100vw;
+          gap: 20px;
+          padding: 20px;
+          box-sizing: border-box;
+      }
+
+      /* Left Box: Room Controls */
+      .newRoomDIV {
+          background: white;
+          padding: 2rem;
+          border: 2px solid #333;
+          border-radius: 8px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+      }
+
+      /* Right Box: Chat Interface */
+      .chatContainer {
+          border: 2px solid black;
+          width: 50%;
+          height: 80vh;
+          /* Fixed height for the chat area */
+          background: white;
+          position: relative;
+          /* Needed to anchor the form to the bottom */
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+          border-radius: 8px;
+      }
+
+      #messages {
+          list-style-type: none;
+          margin: 0;
+          padding: 0;
+          overflow-y: auto;
+          /* Scrollable messages */
+          flex-grow: 1;
+          margin-bottom: 3rem;
+          /* Space for the input form */
+      }
+
+      #messages>li {
+          padding: 0.5rem 1rem;
+      }
+
+      #messages>li:nth-child(odd) {
+          background: #efefef;
+      }
+
+      /* Bottom Form - Now relative to .chatContainer */
+      #form {
+          background: rgba(0, 0, 0, 0.15);
+          padding: 0.25rem;
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          display: flex;
+          height: 3rem;
+          box-sizing: border-box;
+          backdrop-filter: blur(10px);
+      }
+
+      #input {
+          border: none;
+          padding: 0 1rem;
+          flex-grow: 1;
+          border-radius: 2rem;
+          margin: 0.25rem;
+      }
+
+      #input:focus {
+          outline: none;
+      }
+
+      #form>button {
+          background: #333;
+          border: none;
+          padding: 0 1rem;
+          margin: 0.25rem;
+          border-radius: 3px;
+          outline: none;
+          color: #fff;
+          cursor: pointer;
+      }
+
+/* Username Modal Styles */
+.modal {
+    display: flex;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.modal-content button {
+    background: #333;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.modal-content button:hover {
+    background: #555;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+/* Active Users Box */
+.activeUsersBox {
+    background: white;
+    padding: 1.5rem;
+    border: 2px solid #333;
+    border-radius: 8px;
+    width: 200px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.activeUsersBox h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    border-bottom: 2px solid #333;
+    padding-bottom: 0.5rem;
+}
+
+#active-users {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+#active-users li {
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    background: #f0f0f0;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+#active-users li:before {
+    content: "● ";
+    color: #4caf50;
+    font-weight: bold;
+    margin-right: 0.5rem;
+}
