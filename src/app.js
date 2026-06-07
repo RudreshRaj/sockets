@@ -7,13 +7,13 @@ const {clean} = require('../fs_service')
 
 function createApp() {
     const app = express();
-    const server = http.createServer();
+    const server = http.createServer(app);
 
     clean();
-
+    
     setupRoutes(app);
 
-    const io = initializeSocket();
+    const io = initializeSocket(server);
 
     return {app, server, io}
 }

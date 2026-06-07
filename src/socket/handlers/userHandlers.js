@@ -7,8 +7,8 @@ module.exports = (io, socket) => {
   })
 
   socket.on('disconnect', () => {
-    console.log('user disconnected', sockets.id);
+    console.log('user disconnected', socket.id);
     const users = userService.removeUser(socket.id);
-    io.emit
+    io.emit('active users', users);
   })
 }

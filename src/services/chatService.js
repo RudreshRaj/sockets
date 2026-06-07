@@ -1,8 +1,8 @@
-const {readChat , addChat} = require('../../fs_service')
+const {readChats , addChat} = require('../../fs_service')
 
 class chatService {
     getChats() {
-        return readChat();
+        return readChats();
     }
 
     saveMessage(message){

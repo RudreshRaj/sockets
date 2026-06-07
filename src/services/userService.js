@@ -20,7 +20,7 @@ class UserService {
 
     updateUserName(socketId, name){
         const users = readUsers();
-        const user = user.find((u) => u.id === socketId);
+        const user = users.find((u) => u.id === socketId);
         if(user){
             user.name = name;
             saveUsers(users);
@@ -34,7 +34,7 @@ class UserService {
 
     getUserName(socketId){
         const users = readUsers();
-        const user = user.find((u) => u.id == socketId);
+        const user = users.find((u) => u.id == socketId);
         return user ? user.name : 'anonymous';
     }
 }
