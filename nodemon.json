@@ -1,0 +1,6 @@
+{
+  "watch": ["src", "index.ts", "fs_service.ts"],
+  "ext": "ts",
+  "ignore": ["db/*", "dist/*"],
+  "exec": "ts-node index.ts"
+}
